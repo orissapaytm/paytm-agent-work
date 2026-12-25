@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paytm Agent Work | Balasore Field Operations</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23002970'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='26' fill='%23ffffff'%3EP%3Ctspan fill='%2300BAF2'%3Etm%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Paytm Professional Refresh / Loading Splash -->
+  <div id="paytmPreloader" class="paytm-preloader">
+    <div class="preloader-inner">
+      <div class="preloader-ring"></div>
+      <div class="preloader-logo"><span class="navy">Pay</span><span class="cyan">tm</span></div>
+      <div class="preloader-sub">Agent Work &bull; Balasore</div>
+    </div>
+  </div>
+
+  <!-- Device Banned / ₹500 Unban Gate -->
+  <section id="deviceBannedGate" class="auth-gate hidden">
+    <div class="auth-bg-decor">
+      <div class="auth-glow glow-1"></div>
+      <div class="auth-glow glow-2"></div>
+      <div class="auth-watermark">Pay<span>tm</span></div>
+    </div>
+    <div class="auth-card" style="text-align:center;">
+      <div class="ban-icon-circle"><i class="fa-solid fa-ban"></i></div>
+      <h2 style="color:#dc2626;margin-bottom:6px;">Device &amp; Account Banned</h2>
+      <p id="banReasonSub" class="auth-sub">This device has been blocked from accessing Paytm Agent Work.</p>
+
+      <!-- One-Time ₹500 Deposit QR Flow -->
+      <div id="unbanQrFlow" class="hidden">
+        <div class="unban-notice">
+          <strong>One-Time Final Unban Chance:</strong> Deposit <strong>₹500</strong> security fee by scanning the QR below and submit your UTR number. <em>(This chance is given only once. Fake UTR = Permanent Ban.)</em>
+        </div>
+        <div class="qr-box">
+          <img id="unbanQrImg" src="" alt="Scan to Pay ₹500" />
+          <div class="qr-amount-pill">Scan with any UPI App &bull; ₹500</div>
+        </div>
+        <form id="unbanUtrForm" class="auth-form">
+          <div class="form-field" style="text-align:left;">
+            <label>Enter 12-Digit UTR / Payment Ref No. *</label>
+            <input type="text" id="unbanUtrInput" placeholder="e.g. 412345678901" required />
+          </div>
+          <button type="submit" class="btn-primary btn-block-full">
+            <i class="fa-solid fa-ticket"></i> Submit Payment &amp; Raise Unban Ticket
+          </button>
+        </form>
+      </div>
+
+      <!-- Pending Verification -->
+      <div id="unbanPendingBox" class="unban-pending hidden">
+        <i class="fa-solid fa-clock" style="font-size:2rem;color:#d97706;margin-bottom:8px;"></i>
+        <h4>Payment Verification Pending</h4>
+        <p style="font-size:0.84rem;color:#475569;margin-top:4px;">Your ₹500 deposit ticket (UTR: <strong id="pendingUtrText"></strong>) is waiting for Owner approval. Please check back shortly.</p>
+      </div>
+
+      <!-- Permanent Ban -->
+      <div id="permBanBox" class="perm-ban-box hidden">
+        <i class="fa-solid fa-skull-crossbones" style="font-size:2rem;color:#dc2626;margin-bottom:8px;"></i>
+        <h4>Permanently Banned</h4>
+        <p style="font-size:0.84rem;color:#7f1d1d;margin-top:4px;">This device is permanently banned and cannot apply for unban again. You must use another device.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agent Login / Registration Gate -->
+  <section id="agentAuthGate" class="auth-gate hidden">
+    <div class="auth-bg-decor">
+      <div class="auth-glow glow-1"></div>
+      <div class="auth-glow glow-2"></div>
+      <div class="auth-watermark">Pay<span>tm</span></div>
+    </div>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="logo-text"><span class="navy">Pay</span><span class="cyan">tm</span></div>
+        <span class="auth-tag">AGENT WORK PORTAL</span>
+      </div>
+      <p class="auth-sub">Restricted to Authorized Balasore Paytm Field Agents</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="authTabLogin">Agent Login</button>
+        <button type="button" class="auth-tab" id="authTabRegister">New Agent Setup</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="agentLoginForm" class="auth-form">
+        <div class="form-field">
+          <label>Paytm Employee / Agent ID *</label>
+          <input type="text" id="loginEmpId" placeholder="e.g. PTM-EMP-101" required />
+        </div>
+        <div class="form-field">
+          <label>Passcode *</label>
+          <input type="password" id="loginPasscode" placeholder="Enter your passcode" required />
+        </div>
+        <div id="loginError" class="auth-error hidden"></div>
+        <button type="submit" class="btn-primary btn-block-full">
+          <i class="fa-solid fa-right-to-bracket"></i> Verify &amp; Enter Agent Work
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="agentRegisterForm" class="auth-form hidden">
+        <div class="reg-name-row">
+          <div class="form-field">
+            <label>First Name *</label>
+            <input type="text" id="regFirstName" placeholder="e.g. Subham" required />
+          </div>
+          <div class="form-field">
+            <label>Last Name *</label>
+            <input type="text" id="regLastName" placeholder="e.g. Mohanty" required />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Paytm Employee / Agent ID *</label>
+          <input type="text" id="regEmpId" placeholder="e.g. PTM-EMP-101" required />
+        </div>
+        <div class="form-field">
+          <label>Mobile Number *</label>
+          <input type="tel" id="regPhone" maxlength="10" placeholder="10-digit mobile number" required />
+        </div>
+        <div class="form-field">
+          <label>Full Address *</label>
+          <input type="text" id="regAddress" placeholder="e.g. Station Square, Balasore" required />
+        </div>
+        <div class="form-field">
+          <label>Passport Size Photo *</label>
+          <input type="file" id="regPhoto" accept="image/*" required />
+        </div>
+        <div class="form-field">
+          <label>Create Passcode *</label>
+          <input type="password" id="regPasscode" placeholder="Create login passcode" required />
+        </div>
+        <div id="regError" class="auth-error hidden"></div>
+        <button type="submit" class="btn-primary btn-block-full">
+          <i class="fa-solid fa-user-check"></i> Save Profile &amp; Login
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Protected App Shell -->
+  <div id="agentAppShell" class="hidden">
+  <!-- Header -->
+  <header class="agent-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div id="loggedInAgentBadge" class="my-profile-chip hidden" title="Click to view your profile">
+          <img id="myHeaderAvatar" src="" alt="Agent" class="hidden" />
+          <div id="myHeaderInitials" class="my-initials"></div>
+          <div class="my-chip-text">
+            <strong id="myHeaderName">Agent</strong>
+            <small id="myHeaderEmpId">PTM-EMP</small>
+          </div>
+        </div>
+        <div class="logo-text"><span class="white">Pay</span><span class="cyan">tm</span></div>
+        <div class="brand-badge">AGENT WORK &bull; BALASORE</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="agentDetailsBtn" class="btn-details">
+          <i class="fa-solid fa-id-badge"></i> Agent Details
+        </button>
+        <button type="button" id="refreshBtn" class="btn-refresh">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+        <button type="button" id="logoutBtn" class="btn-logout" title="Logout">
+          <i class="fa-solid fa-power-off"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard -->
+  <main class="container dashboard">
+    <!-- Owner Unban Notice Banner -->
+    <div id="ownerUnbanNotice" class="owner-unban-notice hidden">
+      <div>
+        <strong><i class="fa-solid fa-circle-info"></i> Message from Owner (Account Unbanned):</strong>
+        <span id="ownerUnbanText"></span>
+      </div>
+      <button type="button" id="dismissUnbanMsg" class="close-notice">&times;</button>
+    </div>
+
+    <!-- Workspace Navigation Tabs -->
+    <div class="workspace-tabs">
+      <button type="button" class="ws-tab active" data-tab="leadsTab">
+        <i class="fa-solid fa-users"></i> Merchant Applications
+      </button>
+      <button type="button" class="ws-tab" data-tab="ticketsTab">
+        <i class="fa-solid fa-headset"></i> Support Tickets <span class="tab-count" id="openTicketBadge">0</span>
+      </button>
+      <button type="button" class="ws-tab" data-tab="offerTab">
+        <i class="fa-solid fa-bullhorn"></i> Special Offer Ad
+      </button>
+      <button type="button" class="ws-tab" data-tab="reportsTab">
+        <i class="fa-solid fa-file-invoice"></i> Reports
+      </button>
+    </div>
+
+    <!-- TAB 1: LEADS -->
+    <div id="leadsTab" class="ws-panel">
+      <!-- Stats Row -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Leads</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat-card pending">
+        <span class="stat-label">Pending Visit</span>
+        <strong class="stat-value" id="statPending">0</strong>
+      </div>
+      <div class="stat-card replied">
+        <span class="stat-label">Replied / Delayed</span>
+        <strong class="stat-value" id="statReplied">0</strong>
+      </div>
+      <div class="stat-card completed">
+        <span class="stat-label">Completed</span>
+        <strong class="stat-value" id="statCompleted">0</strong>
+      </div>
+      <div class="stat-card cancelled">
+        <span class="stat-label">Cancelled</span>
+        <strong class="stat-value" id="statCancelled">0</strong>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-bar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search 1-yr history: name, mobile, ID..." />
+      </div>
+      <select id="filterMonth"></select>
+      <select id="filterService">
+        <option value="all">All Services</option>
+        <option value="Soundbox">Soundbox</option>
+        <option value="Free QR">Free QR</option>
+        <option value="EDC Machine">EDC Machine</option>
+      </select>
+      <select id="filterStatus">
+        <option value="all">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="replied">Replied / Delayed</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <select id="filterArea">
+        <option value="all">All Balasore Areas</option>
+        <option value="Balasore Town">Balasore Town</option>
+        <option value="Remuna">Remuna</option>
+        <option value="Soro">Soro</option>
+        <option value="Bahanaga">Bahanaga</option>
+        <option value="Jaleswar">Jaleswar</option>
+        <option value="Nilgiri">Nilgiri</option>
+        <option value="Basta">Basta</option>
+        <option value="Chandipur">Chandipur</option>
+        <option value="Dhamara">Dhamara</option>
+      </select>
+    </section>
+
+    <!-- Line-by-Line Monthly History Summary -->
+    <section id="monthlyHistoryStrip" class="monthly-strip"></section>
+
+    <!-- Leads List -->
+    <section id="leadsContainer" class="leads-grid"></section>
+    </div>
+
+    <!-- TAB 2: SUPPORT TICKETS -->
+    <div id="ticketsTab" class="ws-panel hidden">
+      <div class="panel-head-card">
+        <h3><i class="fa-solid fa-headset"></i> Customer Support Tickets</h3>
+        <p>Reply to customer queries raised from the Support widget on the Customer Website.</p>
+      </div>
+      <section id="ticketsContainer" class="leads-grid"></section>
+    </div>
+
+    <!-- TAB 3: SPECIAL OFFER AD MANAGER (OWNER LOCKED) -->
+    <div id="offerTab" class="ws-panel hidden">
+      <div class="offer-manager-card">
+        <h3><i class="fa-solid fa-bullhorn"></i> Manage Live Special Offer Banner</h3>
+        <p>Only the Owner / Developer can publish or modify Special Offer Ads using the Owner Code.</p>
+
+        <div id="offerPwdGate" class="offer-pwd-gate">
+          <div class="form-field">
+            <label>Enter Owner Code to Unlock Ad Manager *</label>
+            <input type="password" id="offerMasterPwd" class="pwd-input" placeholder="Enter 6-digit Owner Code" />
+          </div>
+          <div id="offerPwdErr" class="auth-error hidden"></div>
+          <button type="button" id="unlockOfferBtn" class="btn-primary">
+            <i class="fa-solid fa-lock-open"></i> Unlock Ad Manager
+          </button>
+        </div>
+
+        <form id="offerAdminForm" class="hidden">
+          <div class="form-field">
+            <label>Offer Title *</label>
+            <input type="text" id="adminOfferTitle" placeholder="e.g. Balasore Monsoon Dhamaka: Soundbox at ₹199!" required />
+          </div>
+          <div class="form-field">
+            <label>Offer Description *</label>
+            <textarea id="adminOfferDesc" rows="3" placeholder="e.g. Limited period offer for Balasore, Soro & Remuna shops. Free doorstep installation!" required></textarea>
+          </div>
+          <div class="form-field">
+            <label>Upload Offer Photo (from Phone/PC) or Paste Image URL</label>
+            <div style="font-size:0.78rem;color:#475569;margin-bottom:6px;background:#f1f5f9;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;">
+              <strong>Photo Criteria:</strong> Format: <strong>JPG, PNG, WEBP</strong> &bull; Orientation: <strong>Landscape (Width &gt; Height, e.g. 1200&times;600 px)</strong>
+            </div>
+            <input type="file" id="adminOfferFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+            <div id="offerFileError" class="auth-error hidden" style="margin-top:8px;"></div>
+            <input type="url" id="adminOfferUrl" placeholder="Or paste image URL (https://...)" style="margin-top:8px;" />
+          </div>
+          <div id="adminOfferPreviewWrap" class="offer-preview-wrap hidden">
+            <img id="adminOfferPreview" src="" alt="Offer Preview" />
+          </div>
+          <label class="toggle-live">
+            <input type="checkbox" id="adminOfferActive" checked />
+            <span>Show this Special Offer Live on Customer Website</span>
+          </label>
+          <div class="offer-admin-actions">
+            <button type="submit" class="btn-primary"><i class="fa-solid fa-plus"></i> Add Offer Live</button>
+          </div>
+          <div id="offerSaveMsg" class="save-toast hidden"></div>
+
+          <div style="margin-top:22px;padding-top:16px;border-top:1px dashed var(--border);">
+            <h4 style="color:var(--navy);margin-bottom:8px;">Added Offers (Double-click any row to view &amp; delete)</h4>
+            <div id="adminOffersList" class="leads-grid"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 4: TALLY PAPER REPORTS -->
+    <div id="reportsTab" class="ws-panel hidden">
+      <div class="panel-head-card">
+        <h3><i class="fa-solid fa-file-invoice"></i> Monthly Tally Paper Report</h3>
+        <p>Select a single month or multiple months (e.g. 2–3 months together) to view and download your Tally Paper for submission.</p>
+        <div class="report-controls">
+          <div class="rep-field">
+            <label>From Month</label>
+            <select id="repFromMonth"></select>
+          </div>
+          <div class="rep-field">
+            <label>To Month</label>
+            <select id="repToMonth"></select>
+          </div>
+          <div class="rep-field">
+            <label>Status Filter</label>
+            <select id="repStatusFilter">
+              <option value="all">All Status</option>
+              <option value="completed">Success</option>
+              <option value="pending">Pending</option>
+              <option value="replied">Active</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="rep-actions">
+            <button type="button" id="downloadCsvBtn" class="btn-primary">
+              <i class="fa-solid fa-file-excel"></i> Download CSV (Excel)
+            </button>
+            <button type="button" id="printTallyBtn" class="btn-secondary">
+              <i class="fa-solid fa-print"></i> Print / Save PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tally Paper Sheet -->
+      <div class="tally-paper" id="tallyPaperSheet">
+        <div class="tally-header">
+          <div>
+            <strong>PAYTM AGENT WORK &mdash; TALLY PAPER LEDGER</strong>
+            <div id="tallyAgentMeta" style="font-size:0.8rem;color:#475569;"></div>
+          </div>
+          <div style="text-align:right;">
+            <strong id="tallyPeriodLabel"></strong>
+            <div id="tallyGeneratedDate" style="font-size:0.76rem;color:#475569;"></div>
+          </div>
+        </div>
+
+        <div class="tally-table-wrap">
+          <table class="tally-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Mobile</th>
+                <th>Address / Area</th>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tallyTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="tally-summary" id="tallySummaryBar"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reply Modal -->
+  <div class="modal-backdrop hidden" id="replyModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-comment-dots"></i> Reply / Delay Update</h3>
+        <button type="button" class="close-modal" data-close="replyModal">&times;</button>
+      </div>
+      <p class="modal-sub" id="replyTargetInfo"></p>
+      <div class="quick-chips">
+        <button type="button" class="chip" data-msg="Thoda delay hoga, aaj shaam tak shop par pahunchunga.">Thoda delay (Shaam tak)</button>
+        <button type="button" class="chip" data-msg="Kal subah 10 baje visit karunga.">Kal subah 10 baje</button>
+        <button type="button" class="chip" data-msg="Aapke area me aa raha hoon, call receive karein.">On the way — Call receive karein</button>
+      </div>
+      <textarea id="replyText" rows="3" placeholder="Type custom reply or delay reason for customer..."></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close="replyModal">Close</button>
+        <button type="button" class="btn-primary" id="saveReplyBtn">Send Reply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Modal -->
+  <div class="modal-backdrop hidden" id="cancelModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="color:#dc2626;"><i class="fa-solid fa-ban"></i> Cancel Customer Order</h3>
+        <button type="button" class="close-modal" data-close="cancelModal">&times;</button>
+      </div>
+      <p class="modal-sub" id="cancelTargetInfo"></p>
+      <div class="quick-chips">
+        <button type="button" class="chip cancel-chip" data-msg="Mobile number unreachable / switched off.">Number unreachable</button>
+        <button type="button" class="chip cancel-chip" data-msg="Required documents (Aadhaar/PAN/Bank) incomplete.">Docs incomplete</button>
+        <button type="button" class="chip cancel-chip" data-msg="Location outside Balasore service area.">Outside Balasore</button>
+        <button type="button" class="chip cancel-chip" data-msg="Customer requested cancellation on call.">Cancelled on call</button>
+      </div>
+      <textarea id="cancelReasonText" rows="3" placeholder="Enter exact cancellation reason..."></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close="cancelModal">Keep Order</button>
+        <button type="button" class="btn-danger" id="confirmCancelBtn">Confirm Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent Details Password-Protected Modal -->
+  <div class="modal-backdrop hidden" id="agentDetailsModal">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-user-shield"></i> Agent Details</h3>
+        <button type="button" class="close-modal" data-close="agentDetailsModal">&times;</button>
+      </div>
+      <div id="agentPwdStep">
+        <p class="modal-sub">Enter Master Password to view registered Paytm Agent profiles &amp; passport photos.</p>
+        <input type="password" id="masterPwdInput" class="pwd-input" placeholder="Enter Master Password" />
+        <div id="masterPwdErr" class="auth-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-close="agentDetailsModal">Close</button>
+          <button type="button" class="btn-primary" id="unlockAgentsBtn">Unlock Details</button>
+        </div>
+      </div>
+      <div id="agentListStep" class="hidden">
+        <p class="modal-sub">Click any agent name to view full profile, ban/delete, or verify ₹500 unban payments.</p>
+        <div id="agentsDirectoryList" class="agents-dir-list"></div>
+        <div id="agentFullProfile" class="agent-full-profile hidden"></div>
+        <div id="bannedDevicesSection" class="banned-sec">
+          <h4><i class="fa-solid fa-shield-halved"></i> Banned Devices &amp; ₹500 Unban Tickets</h4>
+          <div id="bannedDevicesList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- My Profile Modal (Logged-In Agent's Own Profile) -->
+  <div class="modal-backdrop hidden" id="myProfileModal">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-user"></i> My Agent Profile</h3>
+        <button type="button" class="close-modal" data-close="myProfileModal">&times;</button>
+      </div>
+      <div id="myProfileBody" class="agent-full-profile"></div>
+      <div class="modal-actions" style="margin-top:14px;">
+        <button type="button" class="btn-secondary" data-close="myProfileModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer with Owner / Developer Name -->
+  <footer class="agent-footer">
+    <div class="container agent-footer-inner">
+      <span>Paytm Agent Work &bull; Balasore, Odisha</span>
+      <span>Website Owner &amp; Developer: <strong>Sibu Prasad Maity</strong></span>
+    </div>
+  </footer>
+  </div><!-- End agentAppShell -->
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
